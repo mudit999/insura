@@ -290,7 +290,8 @@ with main:
     # The second sentence tells people the main thing they can do: ask questions.
     st.markdown(
         f"**{config.APP_DESCRIPTOR}** "
-        "Pick a policy and ask anything. Answers come from the policy, with page numbers."
+        # "ask anything" in bold teal (the theme's main colour), so the main feature stands out.
+        "Pick a policy and :primary[**ask anything**]. Answers come from the policy, with page numbers."
     )
 
     # The three promises as small grey pills with icons ("badges"). They wrap as whole pills
@@ -385,7 +386,7 @@ with main:
 
     if choice is None:
         # Nothing chosen yet: say what happens next, and stop drawing the page here.
-        st.caption("You'll see its key facts first, then you can ask anything about it.")
+        st.caption("Then ask anything about it, or see its key facts at a glance.")
         st.stop()
 
     policy = policies[labels.index(choice)]
