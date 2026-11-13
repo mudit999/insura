@@ -37,6 +37,10 @@ from rag.policy_info import policy_facts, policy_labels
 from rag.retrieve import list_policies
 from rag.sources import bold_numbers, clean_text, key_lines
 
+# The two tab names. Kept here because the code also uses ASK_TAB to open that tab itself.
+ASK_TAB = ":material/chat: Ask a question"
+GLANCE_TAB = ":material/fact_check: At a glance"
+
 # Shown under an answer when the app judged the question to be a new topic,
 # so it was answered without the earlier conversation (see rag/answer.py).
 NEW_TOPIC_NOTE = "↺ Answered as a new question: your earlier questions weren't used for this one."
@@ -422,6 +426,7 @@ with main:
     if st.session_state.get("policy") != choice:
         st.session_state.policy = choice
         st.session_state.just_chose_policy = True  # puts the cursor in the question box (Ask tab)
+        st.session_state.tab = ASK_TAB  # a new policy always opens on "Ask a question"
         st.session_state.messages = []  # each: {"role": "user"/"assistant", "content": ..., "sources": [...]}
 
     # ---------------------------------------------------------------------------
@@ -456,7 +461,7 @@ with main:
         </style>
     """)
     tab_ask, tab_glance = st.tabs(
-        [":material/chat: Ask a question", ":material/fact_check: At a glance"],
+        [ASK_TAB, GLANCE_TAB],
         key="tab", on_change="rerun",
     )
 
