@@ -8,8 +8,8 @@ WHAT THIS FILE DOES:
          panel BESIDE the page. It's the same for every policy, so it's there before choosing one.
       2. "Choose a policy", with labels (plan type, version, which documents we hold).
       3. Two tabs for the chosen policy:
+           - Ask a question:     the chat, with sources under every answer (opens first)
            - Policy at a glance: key facts as cards, each linking to its page in the PDF
-           - Ask a question:     the chat, with sources under every answer
 
     It is built with Streamlit, which turns a Python script into a web page.
     Streamlit re-runs this whole file from top to bottom every time the user does
@@ -411,12 +411,11 @@ with main:
             "Answers may miss details."
         )
 
-    # A hint right after choosing, so people know they can ask questions (the main feature),
-    # not only read the facts in the first tab.
+    # The chat opens first (it's the main feature); this hint points people who want a quick
+    # summary to the second tab.
     st.info(
-        "You can ask anything about this policy, like *\"Is cataract surgery covered?\"*, "
-        "in the **Ask a question** tab below.",
-        icon=":material/chat:",
+        "Want a quick summary first? See **Policy at a glance**, next to **Ask a question** below.",
+        icon=":material/fact_check:",
     )
 
     # Start a fresh chat when the user switches to a different policy,
@@ -429,9 +428,28 @@ with main:
     # 3. Tabs. key + on_change make Streamlit remember the open tab between re-runs,
     #    so asking a question doesn't jump back to the first tab.
     # ---------------------------------------------------------------------------
-    # Icons make "Ask a question" read as something you DO, not a second page of facts.
-    tab_glance, tab_ask = st.tabs(
-        [":material/fact_check: Policy at a glance", ":material/chat: Ask a question"],
+    # "Ask a question" comes FIRST, so it's open by default: testers kept missing it as the
+    # second tab. Icons make it read as something you DO, not a page of facts.
+    #
+    # Streamlit's tabs are thin text with an underline, which people (on phones especially)
+    # don't see as clickable. This style block makes each tab a light box with bold text, and
+    # the open tab solid teal, so they look like two big buttons. Colours match the theme in
+    # .streamlit/config.toml.
+    st.html("""
+        <style>
+        [data-testid="stTabs"] [role="tablist"] { gap: 0.5rem; }
+        [data-testid="stTab"] {
+            background: #E6F2F0; border: 1px solid #D5E3E0; border-radius: 0.6rem;
+            padding: 0.6rem 1.1rem; height: auto;
+        }
+        [data-testid="stTab"] p { font-size: 1rem; font-weight: 600; }
+        [data-testid="stTab"]:hover { border-color: #0F766E; }
+        [data-testid="stTab"][aria-selected="true"] { background: #0F766E; border-color: #0F766E; }
+        [data-testid="stTab"][aria-selected="true"] * { color: #FFFFFF; }
+        </style>
+    """)
+    tab_ask, tab_glance = st.tabs(
+        [":material/chat: Ask a question", ":material/fact_check: Policy at a glance"],
         key="tab", on_change="rerun",
     )
 
