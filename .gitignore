@@ -1,0 +1,25 @@
+# .gitignore
+# ----------
+# WHAT THIS FILE DOES:
+#   Lists files git must never upload to GitHub.
+
+# Secrets: your Groq key and access code. On the server they go in Secrets instead.
+.env
+
+# The local Python environment (the server builds its own from requirements.txt).
+.venv/
+
+# Python's cache files, made automatically when code runs.
+__pycache__/
+
+# Saved answers from test runs (rebuilt each time you run the evals).
+evals/results/
+
+# Claude Code's local settings for this folder.
+.claude/
+
+# macOS folder files.
+.DS_Store
+
+# A leftover search-index folder from an earlier rebuild; ChromaDB no longer uses it.
+vector_store/4f810fce-e839-4c51-a4ca-6bef95fc6ff9/

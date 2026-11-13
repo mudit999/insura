@@ -1,0 +1,41 @@
+# requirements.txt
+# -----------------
+# WHAT THIS FILE DOES:
+#   Lists the Python libraries this project needs. Install them all with:
+#       pip install -r requirements.txt
+#
+#   We only add a library when a step of the project actually uses it.
+#   Versions are pinned (==) so the project behaves the same on every machine.
+
+# --- Talking to the AI model ---
+# Official Python client for Groq (console.groq.com).
+# Which model we use is set in config.py, not here.
+# It reads your key from the GROQ_API_KEY setting.
+groq==1.7.0
+
+# --- Reading the policy documents ---
+# Opens PDFs and gives us the text of each page, with page numbers.
+# Page numbers matter: every answer must cite where in the policy it came from.
+pymupdf==2.1
+
+# Pulls readable text out of HTML pages (one policy, Acko's, is a web page, not a PDF).
+beautifulsoup4==4.15.0
+
+# --- Searching the policies ---
+# A vector database: stores each chunk with its embedding (numbers that capture meaning)
+# and finds the chunks closest in meaning to a question. Includes a small free
+# embedding model that runs on your computer.
+chromadb==1.5.9
+
+# Keyword search (the BM25 method): ranks chunks by the exact words they share with
+# the question. Used together with ChromaDB's meaning-based search ("hybrid search").
+rank-bm25==0.2.2
+
+# --- Keeping the API key safe ---
+# Loads secrets like GROQ_API_KEY from a local .env file,
+# so the key never has to be written inside the code.
+python-dotenv==1.2.4
+
+# --- The app people use ---
+# Builds a simple web page in pure Python: pick a policy, ask a question, see the answer.
+streamlit==1.67.0

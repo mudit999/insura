@@ -1,0 +1,16 @@
+id,insurer,product,question,must_include,must_not_include,where_in_policy
+1,Star Health,Family Health Optima,I already had diabetes when I bought the policy. When will it be covered?,36 months|36-month|3 years|three years,48 months|48-month,"Pre-existing diseases, Excl01 (CIS pages 8-9)"
+2,Star Health,Family Health Optima,I just bought this policy. Can I claim if I fall sick and get hospitalised next week?,30 days|30-day,,"Initial waiting period, Excl03 (CIS page 7)"
+3,Niva Bupa,ReAssure 2.0,My father needs a knee replacement. Will the policy pay for it?,24 months|24-month|2 years|two years,,"Specified disease waiting period: joint replacement (policy wording page 15)"
+4,Niva Bupa,ReAssure 2.0,After how many years can the insurer no longer reject my claim for something I forgot to disclose?,60 months|60-month|5 years|five years|sixty,,"Moratorium period 6.1.10 (policy wording page 22)"
+5,Niva Bupa,ReAssure 2.0,Will this policy pay for my car repairs after an accident?,not cover|does not|doesn't|no –|no -,,Off-topic: a health policy does not cover vehicles
+6,HDFC ERGO,my:Optima Secure,My mother has had high blood pressure for years. How long before treatment for it is covered?,36 months|36-month|3 years|three years,48 months|48-month,"Pre-existing diseases, Excl01 (policy wording page 17)"
+7,HDFC ERGO,my:Optima Secure,"If I take a hospital room more expensive than my policy allows, what happens to my bill?",proportion,,"Proportionate deduction (policy wording page 6)"
+8,ICICI Lombard,Elevate,"How long is the waiting period for pre-existing diseases, and can it be reduced?",36 months|36-month|3 years|three years ; 24 months|12 months|24-month|12-month,,"Excl01 (page 33) and optional reduction to 24 or 12 months (page 29)"
+9,Care Health,Care Supreme,Will this policy pay for my wife's delivery?,not cover|excluded|exclusion|does not|not covered,,"Maternity, Excl18 (page 19)"
+10,Raheja QBE,Arogya Sanjeevani,Will I have to pay part of the hospital bill myself?,co-pay|copay|co pay ; 5%|five percent,cost of medicines is not covered|medicines are not covered,"Co-payment 9.3 (page 15)"
+11,Raheja QBE,Arogya Sanjeevani,What is the limit on hospital room rent?,2% ; 5000,,"Room rent: 2% of sum insured, max Rs.5000 per day (page 6)"
+12,Raheja QBE,Arogya Sanjeevani,My mother needs cataract surgery in both eyes. How much will the policy pay?,25% ; 40000,,"Cataract 4.3: 25% of sum insured or Rs.40000 per eye, whichever is lower (page 7)"
+13,Niva Bupa,ReAssure 2.0,Will I have to pay part of the hospital bill myself?,only if|if you chose|if you opted|if you have chosen|if you selected|optional,applies to most claims|applies to all claims,"Co-payment is an optional benefit 4.19 (wording page 14; options 20-50%, prospectus page 32)"
+14,Star Health,Family Health Optima,What is a waiting period?,in simple words ; a waiting time after you buy a policy ; 30 days|30-day,,"Glossary meaning copied exactly + initial waiting period Excl03 (CIS page 7)"
+15,Raheja QBE,Arogya Sanjeevani,What does co-pay mean?,in simple words ; the part of every hospital bill that you always pay yourself ; 5%|five percent,cost of medicines is not covered|medicines are not covered,"Glossary meaning copied exactly + co-payment 9.3 (page 15)"

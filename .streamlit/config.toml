@@ -1,0 +1,22 @@
+# .streamlit/config.toml
+# ----------------------
+# Settings for the Streamlit web app (app.py). Streamlit reads this file automatically.
+
+[server]
+# Serve the files in the "static" folder next to app.py, at http://localhost:8501/app/static/...
+# We use it so the Sources section can link to the real policy PDF at the cited page.
+enableStaticServing = true
+
+[theme]
+# Start in the light theme. Without this, the app copies the device's dark/light setting,
+# so many people saw it dark. Anyone can still switch to dark: ⋮ menu (top right) > Settings.
+base = "light"
+
+# "Trust teal" colours: calm and health-like, instead of Streamlit's default red accent
+# (red reads as "danger" or "error"). All pairs pass the WCAG AA contrast check (4.5:1 or more).
+primaryColor = "#0F766E"             # accent: active tab, buttons, focus outline (5.2:1 on the page)
+backgroundColor = "#F7FAF9"          # page: a very slightly cool white
+secondaryBackgroundColor = "#E6F2F0" # boxes and inputs: a soft teal tint
+textColor = "#1F2A37"                # dark slate rather than pure black, easier for long reading (13.8:1)
+linkColor = "#0F766E"                # links, e.g. "Policy wording, page 28 ↗"
+borderColor = "#D5E3E0"              # card and box outlines, tinted to match
