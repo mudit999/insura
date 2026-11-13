@@ -146,7 +146,7 @@ POLICY_FACTS_PATH = PROJECT_DIR / "policy_facts.csv"
 # The name is always shown with a descriptor that says what the app does: it helps people
 # UNDERSTAND their policy (not choose one, which would be advice).
 APP_NAME = "Insura"
-APP_DESCRIPTOR = "Understand your health policy, without the complexity."  # shown on the page
+APP_DESCRIPTOR = "Your health policy, made simple."  # shown on the page
 APP_SHORT_DESCRIPTOR = "Health policy, made simple"  # browser tab, where space is tight
 
 # The logo (a white shield with a tick on teal). Kept in static/ so the browser can load it:

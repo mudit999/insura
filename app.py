@@ -287,9 +287,10 @@ with main:
         unsafe_allow_html=True,
     )
     # The descriptor always sits right under the name, saying what the app does.
+    # The second sentence tells people the main thing they can do: ask questions.
     st.markdown(
         f"**{config.APP_DESCRIPTOR}** "
-        "Plain-language answers taken from the policy itself, with the page each fact comes from."
+        "Pick a policy and ask anything. Answers come from the policy, with page numbers."
     )
 
     # The three promises as small grey pills with icons ("badges"). They wrap as whole pills
@@ -410,6 +411,14 @@ with main:
             "Answers may miss details."
         )
 
+    # A hint right after choosing, so people know they can ask questions (the main feature),
+    # not only read the facts in the first tab.
+    st.info(
+        "You can ask anything about this policy, like *\"Is cataract surgery covered?\"*, "
+        "in the **Ask a question** tab below.",
+        icon=":material/chat:",
+    )
+
     # Start a fresh chat when the user switches to a different policy,
     # so one policy's answers never mix with another's.
     if st.session_state.get("policy") != choice:
@@ -420,7 +429,11 @@ with main:
     # 3. Tabs. key + on_change make Streamlit remember the open tab between re-runs,
     #    so asking a question doesn't jump back to the first tab.
     # ---------------------------------------------------------------------------
-    tab_glance, tab_ask = st.tabs(["Policy at a glance", "Ask a question"], key="tab", on_change="rerun")
+    # Icons make "Ask a question" read as something you DO, not a second page of facts.
+    tab_glance, tab_ask = st.tabs(
+        [":material/fact_check: Policy at a glance", ":material/chat: Ask a question"],
+        key="tab", on_change="rerun",
+    )
 
     # --- Policy at a glance ----------------------------------------------------
     with tab_glance:
