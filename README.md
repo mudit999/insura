@@ -15,6 +15,18 @@ plain-English answer, with every fact linked to the clause and page it came from
 >
 > Sources: [1] Policy wording, page 15 · [3] Prospectus, page 11
 
+## Main features
+
+A RAG-based app: the answers come from the policy documents, found by search. Under the hood:
+- **ChromaDB** with **all-MiniLM-L6-v2** embeddings, plus keyword search (hybrid)
+- **Groq API**: `openai/gpt-oss-120b` writes the answers; `openai/gpt-oss-20b` rewrites the question for search
+
+1. **Ask a question**: plain-language answers about a policy, follow-up questions understood
+2. **Citations**: every fact is numbered, with a link to the exact page in the original policy PDF
+3. **Insurance terms in answers**: insurance words in an answer are recognised and underlined; hover or tap one for its meaning
+4. **Insurance terms guide**: 22 terms in simple words, each with a person-and-rupee example
+5. **Policy at a glance**: key facts per policy as cards, each linked to its page
+
 ## What it is, and what it is not
 
 | ✅ It is | ❌ It is not |
