@@ -451,6 +451,8 @@ with main:
         [data-testid="stTab"][aria-selected="true"] { background: #0F766E; }
         [data-testid="stTab"][aria-selected="true"] * { color: #FFFFFF; }
         [data-testid="stTabs"] .react-aria-SelectionIndicator { display: none; }
+        /* When the page scrolls to the switch, stop below Streamlit's top bar, not behind it. */
+        [data-testid="stTabs"] { scroll-margin-top: 4.5rem; }
         </style>
     """)
     tab_ask, tab_glance = st.tabs(
@@ -623,6 +625,8 @@ with main:
         #   - every time someone clicks the "Ask a question" tab (laptop and phone), and
         #   - right after choosing a policy, on laptops only (on a phone, the keyboard would
         #     pop up and cover the page before the person has even looked at it).
+        # Also, right after choosing a policy (laptop and phone), scroll down so the
+        # Ask / At a glance switch sits at the top of the screen with the question box under it.
         # The click part is set up once and keeps working (window.insuraFocusReady stops it
         # being added twice). The script is fixed text written here (no user input), which is
         # what makes unsafe_allow_javascript OK.
@@ -635,7 +639,7 @@ with main:
               (() => {{
               const focusBox = () => setTimeout(() => {{
                 const box = document.querySelector('[data-testid="stChatInputTextArea"]');
-                if (box) box.focus();
+                if (box) box.focus({{preventScroll: true}});  // preventScroll: keep the scroll below smooth
               }}, 500);
               if (!window.insuraFocusReady) {{
                 window.insuraFocusReady = true;
@@ -644,7 +648,13 @@ with main:
                   if (tab && tab.textContent.includes('Ask a question')) focusBox();
                 }}, true);  // true: hear the click first, before the tab handles (and stops) it
               }}
-              if ({'true' if just_chose else 'false'} && window.innerWidth > 640) focusBox();
+              if ({'true' if just_chose else 'false'}) {{
+                setTimeout(() => {{
+                  const tabs = document.querySelector('[data-testid="stTabs"]');
+                  if (tabs) tabs.scrollIntoView({{behavior: 'smooth', block: 'start'}});
+                }}, 300);
+                if (window.innerWidth > 640) focusBox();
+              }}
               }})();
             </script>
             """,
