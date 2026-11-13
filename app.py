@@ -9,7 +9,7 @@ WHAT THIS FILE DOES:
       2. "Choose a policy", with labels (plan type, version, which documents we hold).
       3. Two tabs for the chosen policy:
            - Ask a question:     the chat, with sources under every answer (opens first)
-           - Policy at a glance: key facts as cards, each linking to its page in the PDF
+           - At a glance:        key facts as cards, each linking to its page in the PDF
 
     It is built with Streamlit, which turns a Python script into a web page.
     Streamlit re-runs this whole file from top to bottom every time the user does
@@ -413,16 +413,15 @@ with main:
         )
 
     # The chat opens first (it's the main feature); this hint points people who want a quick
-    # summary to the second tab.
-    st.info(
-        "Want a quick summary first? See **Policy at a glance**, next to **Ask a question** below.",
-        icon=":material/fact_check:",
-    )
+    # summary to the second tab. A small grey line, not a big blue box, so it doesn't pull
+    # attention away from the question box.
+    st.caption(":material/fact_check: Want a quick summary first? See **At a glance** below.")
 
     # Start a fresh chat when the user switches to a different policy,
     # so one policy's answers never mix with another's.
     if st.session_state.get("policy") != choice:
         st.session_state.policy = choice
+        st.session_state.just_chose_policy = True  # puts the cursor in the question box (Ask tab)
         st.session_state.messages = []  # each: {"role": "user"/"assistant", "content": ..., "sources": [...]}
 
     # ---------------------------------------------------------------------------
@@ -433,24 +432,29 @@ with main:
     # second tab. Icons make it read as something you DO, not a page of facts.
     #
     # Streamlit's tabs are thin text with an underline, which people (on phones especially)
-    # don't see as clickable. This style block makes each tab a light box with bold text, and
-    # the open tab solid teal, so they look like two big buttons. Colours match the theme in
-    # .streamlit/config.toml.
+    # don't see as clickable. This style block turns the two tabs into a "segmented switch":
+    # one light-teal pill split into two equal halves, with the open half solid teal, like
+    # the switches in phone apps. Colours match the theme in .streamlit/config.toml.
+    # Streamlit's own grey underline and moving highlight are hidden; the pill replaces them.
     st.html("""
         <style>
-        [data-testid="stTabs"] [role="tablist"] { gap: 0.5rem; }
-        [data-testid="stTab"] {
-            background: #E6F2F0; border: 1px solid #D5E3E0; border-radius: 0.6rem;
-            padding: 0.6rem 1.1rem; height: auto;
+        [data-testid="stTabs"] [role="tablist"] {
+            display: flex; width: 100%; gap: 0.25rem; padding: 0.25rem;
+            background: #E6F2F0; border-radius: 999px;
         }
-        [data-testid="stTab"] p { font-size: 1rem; font-weight: 600; }
-        [data-testid="stTab"]:hover { border-color: #0F766E; }
-        [data-testid="stTab"][aria-selected="true"] { background: #0F766E; border-color: #0F766E; }
+        [data-testid="stTab"] {
+            flex: 1; justify-content: center; height: auto; margin: 0;
+            padding: 0.55rem 0.75rem; border-radius: 999px; background: transparent;
+        }
+        [data-testid="stTab"] p { font-size: 1rem; font-weight: 600; color: #085041; }
+        [data-testid="stTab"]:hover { background: #D5E3E0; }
+        [data-testid="stTab"][aria-selected="true"] { background: #0F766E; }
         [data-testid="stTab"][aria-selected="true"] * { color: #FFFFFF; }
+        [data-testid="stTabs"] .react-aria-SelectionIndicator { display: none; }
         </style>
     """)
     tab_ask, tab_glance = st.tabs(
-        [":material/chat: Ask a question", ":material/fact_check: Policy at a glance"],
+        [":material/chat: Ask a question", ":material/fact_check: At a glance"],
         key="tab", on_change="rerun",
     )
 
@@ -614,6 +618,38 @@ with main:
                        else "Ask about this policy in your own words")
         # A typed question, or a clicked example: both are handled the same way below.
         question = chat_frame.chat_input(placeholder) or clicked_example
+
+        # Put the typing cursor in the question box, so people can start typing straight away:
+        #   - every time someone clicks the "Ask a question" tab (laptop and phone), and
+        #   - right after choosing a policy, on laptops only (on a phone, the keyboard would
+        #     pop up and cover the page before the person has even looked at it).
+        # The click part is set up once and keeps working (window.insuraFocusReady stops it
+        # being added twice). The script is fixed text written here (no user input), which is
+        # what makes unsafe_allow_javascript OK.
+        just_chose = st.session_state.pop("just_chose_policy", False)
+        st.html(
+            f"""
+            <script>
+              // policy: {choice} (a new text per policy, so Streamlit runs it again)
+              // (() => {{ ... }})() keeps the names inside, so running it again can't clash.
+              (() => {{
+              const focusBox = () => setTimeout(() => {{
+                const box = document.querySelector('[data-testid="stChatInputTextArea"]');
+                if (box) box.focus();
+              }}, 500);
+              if (!window.insuraFocusReady) {{
+                window.insuraFocusReady = true;
+                document.addEventListener('click', (event) => {{
+                  const tab = event.target.closest('[role="tab"]');
+                  if (tab && tab.textContent.includes('Ask a question')) focusBox();
+                }}, true);  // true: hear the click first, before the tab handles (and stops) it
+              }}
+              if ({'true' if just_chose else 'false'} && window.innerWidth > 640) focusBox();
+              }})();
+            </script>
+            """,
+            unsafe_allow_javascript=True,
+        )
 
         # A backup only: the app already spots most new topics by itself (rag/retrieve.py).
         # At the very bottom of the chat window, under the question box, so it doesn't sit
